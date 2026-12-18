@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Management Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, select, button { width: 100%; padding: 10px; margin: 8px 0 16px 0; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        .veg { color: green; font-weight: bold; }
+        .non-veg { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cafe Management Dashboard</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label>Item Name:</label>
+            <input type="text" name="name" placeholder="e.g., Cold Coffee or Chicken Burger" required>
+
+            <label>Price (₹):</label>
+            <input type="number" step="0.01" name="price" placeholder="e.g., 120.00" required>
+
+            <label>Type:</label>
+            <select name="food_type">
+                <option value="veg">Veg</option>
+                <option value="non_veg">Non-Veg</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <h2>Menu Items</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>
+                        {% if item.is_veg %}
+                            <span class="veg">Veg</span>
+                        {% else %}
+                            <span class="non-veg">Non-Veg</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No items added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
